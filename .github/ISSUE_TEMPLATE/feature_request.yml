@@ -1,0 +1,16 @@
+name: Skill request
+description: A Freqtrade task the plugin should handle
+labels: [enhancement]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: The task
+      description: What are you building or checking, and with which part of Freqtrade (strategy, callbacks, backtesting, hyperopt, FreqAI, live bot, exchange...)?
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How you do it today
+      description: Tools, scripts or manual steps (optional).

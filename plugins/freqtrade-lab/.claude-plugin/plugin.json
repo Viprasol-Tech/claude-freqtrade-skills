@@ -1,0 +1,26 @@
+{
+  "name": "freqtrade-lab",
+  "displayName": "Freqtrade Lab",
+  "version": "1.0.0",
+  "description": "Claude Code skills for Freqtrade 2026.11: install and config (comments, merged files, FREQTRADE__ environment variables, futures pair names), interface v3 strategies and the v2 renames, the lookahead mistakes that make backtests lie, callbacks (custom stoploss, DCA, leverage) and protections, backtesting, lookahead and recursive analysis, hyperopt, FreqAI, and running a live bot with Telegram, a locked-down REST API and exchange-side stops.",
+  "author": {
+    "name": "Viprasol Tech",
+    "email": "support@viprasol.com",
+    "url": "https://viprasol.com"
+  },
+  "homepage": "https://github.com/Viprasol-Tech/claude-freqtrade-skills",
+  "repository": "https://github.com/Viprasol-Tech/claude-freqtrade-skills",
+  "license": "MIT",
+  "keywords": [
+    "freqtrade",
+    "crypto-trading-bot",
+    "trading-strategy",
+    "backtesting",
+    "hyperopt",
+    "freqai",
+    "lookahead-bias",
+    "algorithmic-trading",
+    "binance",
+    "claude-code-skills"
+  ]
+}

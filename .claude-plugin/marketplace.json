@@ -1,0 +1,25 @@
+{
+  "name": "claude-freqtrade-skills",
+  "description": "Free Claude Code skills for Freqtrade 2026.11 bot builders: setup and safe configs, interface v3 strategies without lookahead bias, callbacks and risk, backtesting and hyperopt, FreqAI, and running a live bot securely.",
+  "owner": {
+    "name": "Viprasol Tech",
+    "url": "https://viprasol.com"
+  },
+  "plugins": [
+    {
+      "name": "freqtrade-lab",
+      "source": "./plugins/freqtrade-lab",
+      "description": "6 skills: freqtrade-setup, strategy-development, callbacks-risk, backtest-hyperopt, freqai and live-ops-security, with a tested strategy lookahead linter and config checker.",
+      "category": "finance",
+      "tags": [
+        "freqtrade",
+        "crypto-trading-bot",
+        "algorithmic-trading",
+        "backtesting",
+        "hyperopt",
+        "freqai",
+        "trading-strategy"
+      ]
+    }
+  ]
+}

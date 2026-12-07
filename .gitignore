@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.pem
+*.key
+secrets/
+*.log
+.DS_Store
+.ruff_cache/
+# token files must never be committed
+*token*.json
