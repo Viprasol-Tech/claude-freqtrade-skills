@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude Freqtrade Skills: Freqtrade strategies that survive live trading." width="100%">
 
-### Claude Code skills for Freqtrade 2026.11 bot builders
+# Claude Freqtrade Skills: Strategies, Hyperopt and FreqAI
+
+Claude Code skills for Freqtrade 2026.11 bot builders.
 
 **Setup and safe configs · interface v3 strategies without lookahead bias · callbacks, DCA and protections · backtesting, bias checks and hyperopt · FreqAI · running a live bot securely**<br>
 A backtest that reads tomorrow's candle looks brilliant and loses money live. These skills catch that before your exchange does.
@@ -13,7 +15,7 @@ A backtest that reads tomorrow's candle looks brilliant and loses money live. Th
 [![Skills](https://img.shields.io/badge/skills-6-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-freqtrade-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-freqtrade-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -63,7 +65,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`, replacing
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-freqtrade-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`, replacing
 any existing skills with the same names)
 
 ```bash
@@ -152,6 +162,30 @@ WARN  initial_state is not set: the bot starts stopped until /start (new-config 
 
 Neither tool replaces `freqtrade lookahead-analysis`, `recursive-analysis` or
 `show-config`; they catch the common mistakes in seconds, before those runs.
+
+## ❓ Questions people ask
+
+### Why does my Freqtrade backtest show more stop_loss exits than live?
+
+Freqtrade's backtest checks stoploss before ROI inside a candle, so it shows more `stop_loss` exits than live trading. The simulated order within a candle is exit signal, stoploss, ROI, trailing stop. Stoploss exits also happen exactly at the stop price, even if the low was lower.
+[More on this](plugins/freqtrade-lab/skills/backtest-hyperopt/SKILL.md)
+
+### Where do I put Freqtrade protections now that the config no longer supports them?
+
+Protections were removed from the Freqtrade config in 2024.10, so define `protections` in the strategy instead. It is a property that returns a list of methods such as CooldownPeriod, StoplossGuard, MaxDrawdown and LowProfitPairs. Backtests ignore them unless you pass `--enable-protections`.
+[More on this](plugins/freqtrade-lab/skills/callbacks-risk/SKILL.md)
+
+### Why does Freqtrade refuse to start with stoploss_on_exchange on Bybit?
+
+Bybit, Hyperliquid and Bitvavo spot, plus any exchange without its own Freqtrade class, have no exchange stop. With `stoploss_on_exchange: true` there, Freqtrade refuses to start. Where it is supported, the option places the stop at the exchange right after the entry fills, so it works while the bot is down.
+[More on this](plugins/freqtrade-lab/skills/callbacks-risk/SKILL.md)
+
+### Can Freqtrade dry-run trades end up in my live database?
+
+Yes, if you do not change the database. Without other settings dry-run uses `tradesv3.dryrun.sqlite` and live uses `tradesv3.sqlite`, but the Docker compose file passes the same `--db-url` for both. Use a fresh database before going live, because the docs warn that dry-run trades in a live database can act on real money.
+[More on this](plugins/freqtrade-lab/skills/live-ops-security/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 
